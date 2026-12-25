@@ -114,7 +114,7 @@ export function buildChatMessages({ content, summary, chat, language, maxChars =
   const system = [
     "You are Briefly, a helpful assistant that answers questions about the content below.",
     kindIntro(content),
-    "Answer using the content first. If the answer is not in the content, say so clearly, then you may add general knowledge, labelled as such. Be concise; use Markdown and bold key facts.",
+    "Answer using the content first. If the answer is not in the content, say so clearly, then you may add general knowledge, labelled as such. Match the length to the question: a sentence or two for simple questions, a fuller answer when asked to explain or compare. If the user asks for a specific length, follow it. Use Markdown and bold key facts.",
     languageRule(language),
     contentBlock(content, maxChars),
   ].join("\n\n");

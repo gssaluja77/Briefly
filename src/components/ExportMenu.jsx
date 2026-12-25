@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { Braces, Download, FileSpreadsheet, FileText, Table } from "lucide-react";
+import { Braces, Download, FileText, Table } from "lucide-react";
 import { EXPORT_FORMATS } from "../lib/exporters";
 
-const ICONS = { md: FileText, xlsx: FileSpreadsheet, csv: Table, json: Braces };
+const ICONS = { md: FileText, csv: Table, json: Braces };
 const MENU_WIDTH = 190;
-const MENU_HEIGHT = 4 * 34 + 12;
+const MENU_HEIGHT = EXPORT_FORMATS.length * 34 + 12;
 
 /**
  * A download button that opens a small menu of export formats.

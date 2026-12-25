@@ -1,8 +1,7 @@
-// Export one or many summaries as Markdown, JSON, CSV or an Excel spreadsheet (.xlsx).
+// Export one or many summaries as Markdown, CSV or JSON.
 
 export const EXPORT_FORMATS = [
   { id: "md", label: "Markdown", ext: "md" },
-  { id: "xlsx", label: "Excel spreadsheet", ext: "xlsx" },
   { id: "csv", label: "CSV", ext: "csv" },
   { id: "json", label: "JSON", ext: "json" },
 ];
@@ -68,47 +67,6 @@ function toCsv(records) {
   return "﻿" + [COLUMNS, ...rows].map((row) => row.map(csvCell).join(",")).join("\r\n");
 }
 
-// Excel cells hold at most 32,767 characters.
-const fit = (s) => (s.length > 32000 ? `${s.slice(0, 32000)}…` : s);
-
-async function toXlsx(records) {
-  const { default: writeExcelFile } = await import("write-excel-file/browser");
-  const header = (labels) => labels.map((value) => ({ value, fontWeight: "bold", backgroundColor: "#EEF0FF" }));
-  const text = (value, extra) => ({ value: fit(value), type: String, alignVertical: "top", ...extra });
-
-  const summaries = [
-    header(COLUMNS.slice(0, 7)),
-    ...records.map((r) => [
-      text(r.title, { wrap: true }),
-      text(r.url),
-      text(r.type),
-      text(r.style),
-      text(r.engine),
-      { value: r.date, type: Date, format: "yyyy-mm-dd hh:mm", alignVertical: "top" },
-      text(r.summary, { wrap: true }),
-    ]),
-  ];
-  const sheets = [
-    {
-      sheet: "Summaries",
-      data: summaries,
-      columns: [{ width: 36 }, { width: 40 }, { width: 14 }, { width: 14 }, { width: 22 }, { width: 17 }, { width: 90 }],
-      stickyRowsCount: 1,
-    },
-  ];
-
-  const qaRows = records.flatMap((r) => r.qa.map((p) => [text(r.title, { wrap: true }), text(p.question, { wrap: true }), text(p.answer, { wrap: true })]));
-  if (qaRows.length) {
-    sheets.push({
-      sheet: "Q&A",
-      data: [header(["Title", "Question", "Answer"]), ...qaRows],
-      columns: [{ width: 36 }, { width: 40 }, { width: 90 }],
-      stickyRowsCount: 1,
-    });
-  }
-  return writeExcelFile(sheets).toBlob();
-}
-
 function download(filename, blob) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -121,7 +79,7 @@ function download(filename, blob) {
 export const baseNameFor = (title) => (title || "briefly").replace(/[^\w\- ]+/g, "").trim().slice(0, 60) || "briefly";
 
 /** Download `entries` (one or many history-style entries) in the chosen format. */
-export async function exportEntries(entries, formatId, baseName) {
+export function exportEntries(entries, formatId, baseName) {
   const format = EXPORT_FORMATS.find((f) => f.id === formatId) || EXPORT_FORMATS[0];
   const records = entries.map(toRecord);
   const filename = `${baseName}.${format.ext}`;
@@ -130,6 +88,5 @@ export async function exportEntries(entries, formatId, baseName) {
     return download(filename, new Blob([entries.map(entryToMarkdown).join("\n\n---\n\n")], { type: "text/markdown" }));
   }
   if (format.id === "json") return download(filename, new Blob([toJson(records)], { type: "application/json" }));
-  if (format.id === "csv") return download(filename, new Blob([toCsv(records)], { type: "text/csv;charset=utf-8" }));
-  return download(filename, await toXlsx(records));
+  return download(filename, new Blob([toCsv(records)], { type: "text/csv;charset=utf-8" }));
 }
