@@ -3,7 +3,8 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Play } from "lucide-react";
 
-const TIMESTAMP = /\[(\d{1,2}(?::\d{2}){1,2})\](?!\()/g;
+// Matches [4:05] and ranges like [4:05-4:20]. Some models (gpt-oss on Groq) write 【4:05】 instead.
+const TIMESTAMP = /[[【]\s*(\d{1,2}(?::\d{2}){1,2})(?:\s*[-–—]\s*\d{1,2}(?::\d{2}){1,2})?\s*[\]】](?!\()/g;
 
 const toSeconds = (ts) => ts.split(":").map(Number).reduce((acc, n) => acc * 60 + n, 0);
 

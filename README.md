@@ -49,3 +49,7 @@ src/lib/ai.js               Engine router: on-device → own keys → backend, a
 src/lib/prompts.js          Prompt templates
 src/components/             UI components (Tailwind CSS)
 ```
+
+## Privacy
+
+See [PRIVACY.md](PRIVACY.md).

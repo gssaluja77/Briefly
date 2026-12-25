@@ -115,9 +115,13 @@ export async function ytExtractInPage(preferredLang) {
           segments = readPanel();
         }
         // Put the page back the way it was: close the panel we opened.
-        const close = [...document.querySelectorAll("button")].find((b) =>
-          /close transcript/i.test(b.getAttribute("aria-label") || "")
-        );
+        // It's labelled "Close transcript", or just "Close" when the panel also has a Chapters tab.
+        const labelled = (root, re) =>
+          [...(root?.querySelectorAll("button") || [])].find((b) => re.test((b.getAttribute("aria-label") || "").trim()));
+        const openPanel = document
+          .querySelector("transcript-segment-view-model, ytd-transcript-segment-renderer")
+          ?.closest("ytd-engagement-panel-section-list-renderer");
+        const close = labelled(openPanel, /^close\b/i) || labelled(document, /close transcript/i);
         close?.click();
       }
     }
