@@ -1,0 +1,115 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --color-brand-50: oklch(0.97 0.02 285);
+  --color-brand-100: oklch(0.94 0.04 285);
+  --color-brand-200: oklch(0.88 0.08 285);
+  --color-brand-300: oklch(0.8 0.12 285);
+  --color-brand-400: oklch(0.7 0.17 285);
+  --color-brand-500: oklch(0.6 0.21 285);
+  --color-brand-600: oklch(0.53 0.23 285);
+  --color-brand-700: oklch(0.46 0.21 285);
+  --color-brand-900: oklch(0.3 0.12 285);
+
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-fade-in: fade-in 0.25s ease-out;
+  --animate-blink: blink 1s step-end infinite;
+
+  @keyframes shimmer {
+    0% { background-position: -400px 0; }
+    100% { background-position: 400px 0; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+}
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-zinc-50 text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100;
+    font-size: 14px;
+  }
+  ::selection {
+    @apply bg-brand-200 dark:bg-brand-700;
+  }
+}
+
+@layer components {
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-zinc-300) transparent;
+  }
+  .dark .scroll-thin {
+    scrollbar-color: var(--color-zinc-700) transparent;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .card {
+    @apply rounded-2xl border border-zinc-200/80 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900/70;
+  }
+
+  .icon-btn {
+    @apply inline-flex size-8 items-center justify-center rounded-lg text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-900 disabled:pointer-events-none disabled:opacity-40 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand-600 to-fuchsia-600 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-brand-600/20 transition hover:brightness-110 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-zinc-200 px-3 py-1.5 text-xs font-medium text-zinc-700 transition hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-sm outline-none transition placeholder:text-zinc-400 focus:border-brand-400 focus:ring-2 focus:ring-brand-500/20 dark:border-zinc-700 dark:bg-zinc-900 dark:placeholder:text-zinc-500;
+  }
+
+  .chip {
+    @apply inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition;
+  }
+  .chip-off {
+    @apply border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-600 dark:hover:text-zinc-100;
+  }
+  .chip-on {
+    @apply border-brand-500 bg-brand-50 text-brand-700 dark:border-brand-400 dark:bg-brand-500/15 dark:text-brand-200;
+  }
+
+  .skeleton {
+    @apply rounded-md bg-zinc-200 dark:bg-zinc-800;
+    background-image: linear-gradient(90deg, transparent 0, rgb(255 255 255 / 0.5) 50%, transparent 100%);
+    background-size: 400px 100%;
+    background-repeat: no-repeat;
+    animation: var(--animate-shimmer);
+  }
+  .dark .skeleton {
+    background-image: linear-gradient(90deg, transparent 0, rgb(255 255 255 / 0.06) 50%, transparent 100%);
+  }
+
+  .summary-prose {
+    @apply prose prose-sm prose-zinc max-w-none dark:prose-invert prose-headings:mb-2 prose-headings:mt-4 prose-headings:font-semibold prose-h3:text-[15px] prose-p:my-2 prose-p:leading-relaxed prose-li:my-0.5 prose-strong:text-zinc-900 dark:prose-strong:text-white prose-a:text-brand-600 dark:prose-a:text-brand-300 prose-ul:my-2 prose-ol:my-2;
+  }
+  .summary-prose > :first-child {
+    margin-top: 0;
+  }
+
+  .streaming-caret > :last-child:not(ul, ol, table, pre)::after,
+  .streaming-caret > :is(ul, ol):last-child > li:last-child::after,
+  .streaming-caret:empty::after {
+    content: "▍";
+    @apply ml-0.5 text-brand-500;
+    animation: var(--animate-blink);
+  }
+}
