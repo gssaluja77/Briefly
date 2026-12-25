@@ -1,11 +1,11 @@
 {
   "manifest_version": 3,
   "name": "Briefly - Quick AI Summary",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "AI summaries of web pages, YouTube videos, PDFs and discussions, right in your side panel. Ask follow-up questions too.",
   "minimum_chrome_version": "116",
 
-  "permissions": ["sidePanel", "storage", "scripting", "activeTab", "contextMenus"],
+  "permissions": ["sidePanel", "storage", "scripting", "contextMenus"],
   "host_permissions": ["<all_urls>"],
 
   "icons": {
