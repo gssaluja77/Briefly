@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Briefly - Quick AI Summary",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "AI summaries of web pages, YouTube videos, PDFs and discussions, right in your side panel. Ask follow-up questions too.",
   "minimum_chrome_version": "116",
 
@@ -39,7 +39,7 @@
       "description": "Open the Briefly side panel"
     },
     "summarize-page": {
-      "suggested_key": { "default": "Alt+Shift+B" },
+      "suggested_key": { "default": "Alt+Shift+S" },
       "description": "Summarize the current page"
     }
   }

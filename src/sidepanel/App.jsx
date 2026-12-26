@@ -36,10 +36,21 @@ function sourcesFor(tab, source) {
 }
 
 function EmptyState({ tab }) {
+  // Chrome may leave a suggested shortcut unassigned, and users can change it, so show the real one.
+  const [shortcut, setShortcut] = useState("");
+  useEffect(() => {
+    chrome.commands.getAll().then((all) => setShortcut(all.find((c) => c.name === "summarize-page")?.shortcut || ""));
+  }, []);
+
   const tips = [
     { Icon: SquarePlay, text: "On YouTube, get timestamped summaries. Click a timestamp to jump there." },
     { Icon: MousePointerClick, text: "Select text, right-click and choose “Summarize with Briefly”." },
-    { Icon: Keyboard, text: "Press Alt+Shift+B to summarize the current page instantly." },
+    {
+      Icon: Keyboard,
+      text: shortcut
+        ? `Press ${shortcut} to summarize the current page instantly.`
+        : "Set a keyboard shortcut in Settings to summarize pages instantly.",
+    },
   ];
   return (
     <div className="animate-fade-in px-2 pt-4 pb-2 text-center">

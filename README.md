@@ -15,7 +15,7 @@ AI summaries of web pages, YouTube videos, PDFs and discussions, right in Chrome
 - **Any output language**, **read aloud**, **copy**, **export to Markdown**
 - **History:** every summary is saved locally and searchable; reopening a page shows its saved summary
 - **Right-click → "Summarize with Briefly"** for selected text
-- Shortcuts: `Alt+B` opens the panel, `Alt+Shift+B` summarizes the page
+- Shortcuts: `Alt+B` opens the panel, `Alt+Shift+S` summarizes the page
 - Light and dark themes
 
 ## AI engines (all free)
